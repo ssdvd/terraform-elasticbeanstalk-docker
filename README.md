@@ -72,6 +72,10 @@ O exemplo usa produção; para homologação, troque `prod` por `homolog` e `pro
 
 Para remover tudo, rode `terraform destroy`.
 
+## Segurança
+
+O app lê a configuração do ambiente: defina `DJANGO_SECRET_KEY` nas propriedades de ambiente do Beanstalk (sem ela, uma chave aleatória é gerada a cada início). `DJANGO_DEBUG` fica desligado por padrão; use `DJANGO_DEBUG=1` só localmente.
+
 ## Estrutura
 
 ```
