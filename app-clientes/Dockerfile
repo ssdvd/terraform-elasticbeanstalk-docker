@@ -9,7 +9,9 @@ COPY . /home/ubuntu/tcc/
 
 RUN pip install -r requirements.txt 
 
-RUN sed -i "s/ALLOWED_HOSTS = \[\]/ALLOWED_HOSTS = \['*'\]/" setup/settings.py
+# O host do Elastic Beanstalk só existe depois da criação do ambiente; a chave secreta
+# deve vir das variáveis do ambiente (DJANGO_SECRET_KEY) no Beanstalk, nunca do código.
+ENV DJANGO_ALLOWED_HOSTS=*
 
 RUN python manage.py migrate
 
